@@ -1,0 +1,53 @@
+name,opcode,latency,deps,comment
+hot0,DIV,7,,independent hot op 0
+hot1,DIV,7,,independent hot op 1
+hot2,DIV,7,,independent hot op 2
+hot3,DIV,7,,independent hot op 3
+hot4,DIV,7,,independent hot op 4
+hot5,DIV,7,,independent hot op 5
+hot6,DIV,7,,independent hot op 6
+hot7,DIV,7,,independent hot op 7
+hot8,DIV,7,,independent hot op 8
+hot9,DIV,7,,independent hot op 9
+hot10,DIV,7,,independent hot op 10
+hot11,DIV,7,,independent hot op 11
+hot12,DIV,7,,independent hot op 12
+cool0,ADD,1,,independent cool op 0
+cool1,ADD,1,,independent cool op 1
+cool2,ADD,1,,independent cool op 2
+cool3,ADD,1,,independent cool op 3
+cool4,ADD,1,,independent cool op 4
+cool5,ADD,1,,independent cool op 5
+cool6,ADD,1,,independent cool op 6
+cool7,ADD,1,,independent cool op 7
+cool8,ADD,1,,independent cool op 8
+cool9,ADD,1,,independent cool op 9
+cool10,ADD,1,,independent cool op 10
+cool11,ADD,1,,independent cool op 11
+cool12,ADD,1,,independent cool op 12
+mix0,MUL,4,hot0|cool0,dependent mix 0
+mix1,MUL,4,hot1|cool1,dependent mix 1
+mix2,MUL,4,hot2|cool2,dependent mix 2
+mix3,MUL,4,hot3|cool3,dependent mix 3
+mix4,MUL,4,hot4|cool4,dependent mix 4
+mix5,MUL,4,hot5|cool5,dependent mix 5
+mix6,MUL,4,hot6|cool6,dependent mix 6
+mix7,MUL,4,hot7|cool7,dependent mix 7
+mix8,MUL,4,hot8|cool8,dependent mix 8
+mix9,MUL,4,hot9|cool9,dependent mix 9
+mix10,MUL,4,hot10|cool10,dependent mix 10
+mix11,MUL,4,hot11|cool11,dependent mix 11
+mix12,MUL,4,hot12|cool12,dependent mix 12
+reduce0,ADD,1,mix0|mix1,reduce pair 0
+reduce1,ADD,1,mix2|mix3,reduce pair 1
+reduce2,ADD,1,mix4|mix5,reduce pair 2
+reduce3,ADD,1,mix6|mix7,reduce pair 3
+reduce4,ADD,1,mix8|mix9,reduce pair 4
+reduce5,ADD,1,mix10|mix11,reduce pair 5
+merge0,ADD,1,reduce0|reduce1,merge level 0
+merge1,ADD,1,reduce2|reduce3,merge level 1
+merge2,ADD,1,reduce4|reduce5,merge level 2
+combine0,ADD,1,merge0|merge1,combine left
+combine1,ADD,1,combine0|merge2,combine center
+final,ADD,1,combine1|mix12,combine tail
+store,STORE,1,final,commit final value

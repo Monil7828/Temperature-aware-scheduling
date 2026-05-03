@@ -1,0 +1,9 @@
+[project]
+name = "thermal-llvm-scheduler"
+version = "0.1.0"
+description = "Research prototype for a temperature-aware instruction scheduler with LLVM integration scaffolding."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
